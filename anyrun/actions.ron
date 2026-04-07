@@ -1,0 +1,12 @@
+Config(
+  enable_power_actions: true,
+  custom_actions: [
+    (
+      title: "WhatsApp",
+      command: "/opt/whatsapp-linux-desktop/whatsapp-linux-desktop",
+      description: "Open WhatsApp Desktop",
+      icon: "/opt/whatsapp-linux-desktop/resources/build/icon.png",
+      confirm: false,
+    ),
+  ],
+)

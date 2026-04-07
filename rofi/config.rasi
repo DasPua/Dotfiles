@@ -1,0 +1,266 @@
+configuration {
+
+	modi:                       "drun,filebrowser,run,window";
+	show-icons:                 true;
+	display-drun:               "APPS";
+	display-run:                "RUN";
+	display-filebrowser:        "FILES";
+	display-window:             "WINDOWS";
+	drun-display-format:        "{name}";
+	window-format:              "{w} · {c} · {t}";
+	
+	case-sensitive:             false;
+	cycle:                      true;
+	filter:                     "";
+	scroll-method:              0;
+	normalize-match:            true;
+	icon-theme:                 "Papirus-Dark";
+	steal-focus:                false;
+	
+	matching:                   "normal";
+	tokenize:                   true;
+	
+	drun-match-fields:          "name,generic,exec,categories,keywords";
+	drun-show-actions:          false;
+	drun-url-launcher:          "xdg-open";
+	drun-use-desktop-cache:     false;
+	drun-reload-desktop-cache:  false;
+	
+	drun {
+		parse-user:             true;
+		parse-system:           true;
+	}
+	
+	run-command:                "{cmd}";
+	run-list-command:           "";
+	run-shell-command:          "{terminal} -e {cmd}";
+	
+	run,drun {
+		fallback-icon:          "application-x-addon";
+	}
+	
+	window-match-fields:        "title,class,role,name,desktop";
+	window-command:             "wmctrl -i -R {window}";
+	window-thumbnail:           false;
+	
+	disable-history:            false;
+	sorting-method:             "normal";
+	max-history-size:           25;
+	
+	terminal:                   "kitty";
+	font:                       "JetBrainsMono Nerd Font 10";
+	sort:                       false;
+	threads:                    0;
+	click-to-exit:              true;
+	
+	filebrowser {
+		directories-first:      true;
+		sorting-method:         "name";
+	}
+	
+	timeout {
+		action:                 "kb-cancel";
+		delay:                  0;
+	}
+}
+
+@import "~/.cache/wal/colors-rofi-dark.rasi"
+
+/*****----- Global Properties -----*****/
+* {
+	font:                       "JetBrainsMono Nerd Font 10";
+	background:                 #1e1e2e;
+	background-alt:             #313244;
+	foreground:                 #cdd6f4;
+	selected:                   @selected-normal-background;
+	active:                     @selected-normal-background;
+	urgent:                     @urgent-background;
+	
+	background-color:           transparent;
+	text-color:                 @foreground;
+}
+
+/*****----- Main Window -----*****/
+window {
+	transparency:               "real";
+	location:                   center;
+	anchor:                     center;
+	fullscreen:                 false;
+	width:                      1500px;
+	x-offset:                   0px;
+	y-offset:                   0px;
+	
+	enabled:                    true;
+	border:                     2px solid;
+	border-color:               @selected;
+	border-radius:              8px;      /* was 16px */
+	cursor:                     "default";
+	background-color:           #1e1e2e;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+	enabled:                    true;
+	spacing:                    10px;
+	padding:                    0px;
+	background-color:           transparent;
+	orientation:                vertical;
+	children:                   [ "inputbar", "listview", "mode-switcher" ];
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+	enabled:                    true;
+	spacing:                    10px;
+	padding:                    10px;
+	border:                     2px solid;
+	border-color:               @selected;
+	border-radius:              6px;      /* was 10px */
+	background-color:           @background-alt;
+	text-color:                 @foreground;
+	children:                   [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+	enabled:                    true;
+	expand:                     false;
+	str:                        "";
+	background-color:           inherit;
+	text-color:                 @selected;
+	font:                       "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+	enabled:                    true;
+	background-color:           inherit;
+	text-color:                 inherit;
+	cursor:                     text;
+	placeholder:                "Search...";
+	placeholder-color:          #585b70;
+}
+
+/*****----- Mode Switcher -----*****/
+mode-switcher {
+	enabled:                    true;
+	spacing:                    4px;
+	background-color:           transparent;
+	text-color:                 @foreground;
+}
+
+button {
+	padding:                    4px;
+	border-radius:              4px;      /* was 10px */
+	border:                     2px solid;
+	border-color:               transparent;
+	background-color:           @background-alt;
+	text-color:                 inherit;
+	cursor:                     pointer;
+}
+
+button selected {
+	background-color:           @selected;
+	text-color:                 @background;
+	border-color:               @selected;
+}
+
+/*****----- Listview -----*****/
+listview {
+	enabled:                    true;
+	columns:                    5;
+	lines:                      5;
+	cycle:                      true;
+	dynamic:                    true;
+	scrollbar:                  false;
+	layout:                     vertical;
+	reverse:                    false;
+	fixed-height:               true;
+	fixed-columns:              true;
+	
+	spacing:                    8px;
+	background-color:           transparent;
+	text-color:                 @foreground;
+	cursor:                     "default";
+}
+
+/*****----- Elements -----*****/
+element {
+	enabled:                    true;
+	spacing:                    18px;
+	padding:                    14px 18px;
+	border-radius:              8px;      /* was 12px */
+	background-color:           transparent;
+	text-color:                 @foreground;
+	cursor:                     pointer;
+}
+
+element normal.normal {
+	background-color:           #1e1e2e;
+	text-color:                 inherit;
+}
+
+element normal.urgent {
+	background-color:           @urgent;
+	text-color:                 @foreground;
+}
+
+element normal.active {
+	background-color:           @active;
+	text-color:                 @foreground;
+}
+
+
+element selected.normal {
+	background-color:           @selected;
+	text-color:                 @background;
+	font:                       "JetBrainsMono Nerd Font Bold 10";
+}
+
+element selected.urgent {
+	background-color:           @urgent;
+	text-color:                 @foreground;
+}
+
+element selected.active {
+	background-color:           @active;
+	text-color:                 @foreground;
+}
+
+element-icon {
+	background-color:           transparent;
+	text-color:                 inherit;
+	size:                       3em;
+	border-radius:              6px;      /* was 8px */
+	cursor:                     inherit;
+}
+
+element-text {
+	background-color:           transparent;
+	text-color:                 inherit;
+	cursor:                     inherit;
+	vertical-align:             0.5;
+	horizontal-align:           0.0;
+}
+
+/*****----- Message -----*****/
+message {
+	enabled:                    true;
+	background-color:           transparent;
+}
+
+textbox {
+	padding:                    15px;
+	border-radius:              6px;      /* was 10px */
+	border:                     2px solid;
+	border-color:               @selected;
+	background-color:           @background-alt;
+	text-color:                 @foreground;
+	vertical-align:             0.5;
+	horizontal-align:           0.0;
+}
+
+error-message {
+	padding:                    15px;
+	border-radius:              8px;      /* was 16px */
+	background-color:           @background;
+	text-color:                 @foreground;
+}

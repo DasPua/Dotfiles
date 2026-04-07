@@ -1,0 +1,96 @@
+@import "~/.cache/wal/colors-rofi-dark.rasi"
+configuration {
+    show-icons:         false;
+    font:               "JetBrainsMono Nerd Font 20";
+}
+* {
+    font:               "JetBrainsMono Nerd Font 20";
+    background:         #1e1e2e;
+    background-alt:     
+#313244;
+    foreground:         
+#cdd6f4;
+    selected:           @selected-normal-background;
+    urgent:             @urgent-background;
+    background-color:   transparent;
+    text-color:         @foreground;
+}
+window {
+    location:           center;
+    anchor:             center;
+    width:              900px;
+    border:             2px solid;
+    border-color:       @selected;
+    border-radius:      8px;
+    padding:            12px;
+    background-color:   
+#1e1e2e;
+}
+mainbox {
+    spacing:            8px;
+    children:           [ "inputbar", "listview" ];
+}
+inputbar {
+    padding:            8px 12px;
+    border:             2px solid;
+    border-color:       @selected;
+    border-radius:      6px;
+    background-color:   @background-alt;
+    children:           [ "entry" ];
+}
+entry {
+    background-color:   transparent;
+    text-color:         @foreground;
+    placeholder:        "Search emoji...";
+    placeholder-color:  
+#585b70;
+    font:               "JetBrainsMono Nerd Font 10";
+}
+listview {
+    columns:            10;
+    lines:              6;
+    scrollbar:          false;
+    spacing:            2px;
+    background-color:   transparent;
+}
+element {
+    padding:            6px 4px;
+    border-radius:      6px;
+    background-color:   transparent;
+    cursor:             pointer;
+}
+element normal.normal {
+    background-color:   
+#1e1e2e;
+    text-color:         @foreground;
+}
+element selected.normal {
+    background-color:   @selected;
+    text-color:         
+#1e1e2e;
+}
+element normal.urgent {
+    background-color:   @urgent;
+    text-color:         @foreground;
+}
+element selected.urgent {
+    background-color:   @urgent;
+    text-color:         @foreground;
+}
+element-icon {
+    size:               0px;
+}
+element-text {
+    background-color:   transparent;
+    text-color:         inherit;
+    font:               "JetBrainsMono Nerd Font 20";
+    horizontal-align:   0.5;
+    vertical-align:     0.5;
+}
+error-message {
+    padding:            15px;
+    border-radius:      8px;
+    background-color:   
+#1e1e2e;
+    text-color:         @foreground;
+}

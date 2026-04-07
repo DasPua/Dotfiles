@@ -1,0 +1,114 @@
+add_newline = true
+
+format = """
+[](fg:#5DA9E9)\
+[ 󰣇 $username ](bg:#5DA9E9 fg:#000000 bold)\
+[](fg:#5DA9E9 bg:#003D5B)\
+[ $directory ](bg:#003D5B fg:#ffffff bold)\
+[](fg:#003D5B bg:#F7CA18)\
+[ $git_branch$git_status ](bg:#F7CA18 fg:#000000 bold)\
+[](fg:#F7CA18)\
+ $character
+"""
+
+right_format = """
+$c \
+$elixir \
+$elm \
+$golang \
+$haskell \
+$java \
+$julia \
+$nodejs \
+$nim \
+$rust \
+$docker_context
+"""
+
+[username]
+show_always = true
+style_user = "bg:#5DA9E9 fg:#000000 bold"
+style_root = "bg:#5DA9E9 fg:#000000 bold"
+format = "$user"
+
+[directory]
+style = "bg:#003D5B fg:#ffffff bold"
+format = "$path"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+
+[directory.substitutions]
+"Documents" = "📄 "
+"Downloads" = "📥 "
+"Music" = "🎜 "
+"Pictures" = "📷 "
+
+[git_branch]
+symbol = " "
+style = "bg:#F7CA18 fg:#000000 bold"
+format = "$symbol$branch"
+
+[git_status]
+style = "bg:#F7CA18 fg:#000000 bold"
+format = "($all_status$ahead_behind )"
+
+[character]
+success_symbol = "[❯](bold fg:#F7CA18)"
+error_symbol = "[✗](bold red)"
+format = "$symbol "
+
+[c]
+symbol = "© "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[docker_context]
+symbol = "🐳 "
+style = "fg:#06969A bold"
+format = "[$symbol$context ]($style)"
+
+[elixir]
+symbol = "💧 "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[elm]
+symbol = "🌳 "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[golang]
+symbol = "🐹 "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[haskell]
+symbol = "λ "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[java]
+symbol = "☕ "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[julia]
+symbol = "ஃ "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[nodejs]
+symbol = "⬢ "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[nim]
+symbol = "👑 "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"
+
+[rust]
+symbol = "🦀 "
+style = "fg:#86BBD8 bold"
+format = "[$symbol($version) ]($style)"

@@ -1,0 +1,9 @@
+action = type
+files = emojis
+skin-tone = ask
+max-recent = 10
+hidden-descriptions = True
+prompt = 😀
+selector = rofi
+typer = wtype
+no-frecency = True

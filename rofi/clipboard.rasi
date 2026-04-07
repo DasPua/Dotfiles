@@ -1,0 +1,196 @@
+configuration {
+	modi:                       "drun";
+	show-icons:                 false;
+	case-sensitive:             false;
+	cycle:                      true;
+	scroll-method:              0;
+	normalize-match:            true;
+	steal-focus:                false;
+	matching:                   "normal";
+	tokenize:                   true;
+	disable-history:            false;
+	sorting-method:             "normal";
+	max-history-size:           25;
+	font:                       "JetBrainsMono Nerd Font 10";
+	threads:                    0;
+	click-to-exit:              true;
+}
+
+@import "~/.cache/wal/colors-rofi-dark.rasi"
+
+/*****----- Global Properties -----*****/
+* {
+	font:                        "JetBrainsMono Nerd Font 10";
+	background:                  #1e1e2e;
+	background-alt:              #313244;
+	foreground:                  #cdd6f4;
+	selected:                    @selected-normal-background;
+	active:                      @selected-normal-background;
+	urgent:                      @urgent-background;
+
+	background-color:            transparent;
+	text-color:                  @foreground;
+}
+
+/*****----- Main Window -----*****/
+window {
+	transparency:                "real";
+	location:                    center;
+	anchor:                      center;
+	fullscreen:                  false;
+	width:                       750px;        /* wider for clipboard content */
+	x-offset:                    0px;
+	y-offset:                    0px;
+
+	enabled:                     true;
+	border:                      2px solid;
+	border-color:                @selected;
+	border-radius:               8px;
+	cursor:                      "default";
+	background-color:            #1e1e2e;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+	enabled:                     true;
+	spacing:                     10px;
+	padding:                     0px;
+	background-color:            transparent;
+	orientation:                 vertical;
+	children:                    [ "inputbar", "listview", "message" ];  /* message = preview box */
+}
+
+/*****----- Inputbar -----*****/
+inputbar {
+	enabled:                     true;
+	spacing:                     10px;
+	padding:                     10px;
+	border:                      2px solid;
+	border-color:                @selected;
+	border-radius:               6px;
+	background-color:            @background-alt;
+	text-color:                  @foreground;
+	children:                    [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+	enabled:                     true;
+	expand:                      false;
+	str:                         "󰅍";        /* clipboard icon */
+	background-color:            inherit;
+	text-color:                  @selected;
+	font:                        "JetBrainsMono Nerd Font Bold 12";
+}
+
+entry {
+	enabled:                     true;
+	background-color:            inherit;
+	text-color:                  inherit;
+	cursor:                      text;
+	placeholder:                 "Search clipboard...";
+	placeholder-color:           #585b70;
+}
+
+/*****----- Listview -----*****/
+listview {
+	enabled:                     true;
+	columns:                     1;
+	lines:                       8;          /* more entries visible */
+	cycle:                       true;
+	dynamic:                     true;
+	scrollbar:                   true;       /* scrollbar helps with long history */
+	scrollbar-width:             4px;
+	layout:                      vertical;
+	reverse:                     false;
+	fixed-height:                true;
+	fixed-columns:               true;
+
+	spacing:                     4px;        /* tighter spacing, list-like feel */
+	background-color:            transparent;
+	text-color:                  @foreground;
+	cursor:                      "default";
+}
+
+/*****----- Elements -----*****/
+element {
+	enabled:                     true;
+	spacing:                     10px;
+	padding:                     8px 14px;   /* slimmer rows for compact list */
+	border-radius:               5px;
+	background-color:            transparent;
+	text-color:                  @foreground;
+	cursor:                      pointer;
+}
+
+element normal.normal {
+	background-color:            #1e1e2e;
+	text-color:                  inherit;
+}
+
+element normal.urgent {
+	background-color:            @urgent;
+	text-color:                  @foreground;
+}
+
+element normal.active {
+	background-color:            @active;
+	text-color:                  @foreground;
+}
+
+element selected.normal {
+	background-color:            @selected;
+	text-color:                  @background;
+	font:                        "JetBrainsMono Nerd Font Bold 10";
+}
+
+element selected.urgent {
+	background-color:            @urgent;
+	text-color:                  @foreground;
+}
+
+element selected.active {
+	background-color:            @active;
+	text-color:                  @foreground;
+}
+
+element-icon {
+	background-color:            transparent;
+	text-color:                  inherit;
+	size:                        0px;        /* hide icons, not needed for clipboard */
+	cursor:                      inherit;
+}
+
+element-text {
+	background-color:            transparent;
+	text-color:                  inherit;
+	cursor:                      inherit;
+	vertical-align:              0.5;
+	horizontal-align:            0.0;
+}
+
+/*****----- Preview Box (message area) -----*****/
+message {
+	enabled:                     true;
+	background-color:            transparent;
+	border:                      2px solid;
+	border-color:                @selected;
+	border-radius:               6px;
+	padding:                     0px;
+}
+
+textbox {
+	padding:                     12px 14px;
+	border-radius:               6px;
+	background-color:            @background-alt;
+	text-color:                  #a6adc8;    /* slightly dimmer than main text */
+	vertical-align:              0.0;        /* top-aligned for multiline preview */
+	horizontal-align:            0.0;
+	font:                        "JetBrainsMono Nerd Font 9";
+}
+
+error-message {
+	padding:                     15px;
+	border-radius:               8px;
+	background-color:            @background;
+	text-color:                  @foreground;
+}

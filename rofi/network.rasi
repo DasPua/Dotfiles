@@ -1,0 +1,167 @@
+configuration {
+	font:                           "JetBrainsMono Nerd Font 10";
+	show-icons:                     false;
+	disable-history:                false;
+	fullscreen:                     false;
+	hide-scrollbar:                 true;
+	sidebar-mode:                   false;
+}
+
+* {
+	bg:                             #1e1e2e;
+	bg-alt:                         #313244;
+	fg:                             #cdd6f4;
+	ac:                             #89b4fa;
+	active:                         #a6e3a1;
+	urgent:                         #f38ba8;
+	al:                             transparent;
+
+	background-color:               transparent;
+	text-color:                     @fg;
+}
+
+window {
+	transparency:                   "real";
+	background-color:               @bg;
+	text-color:                     @fg;
+	border:                         2px solid;
+	border-color:                   @ac;
+	border-radius:                  8px;
+	width:                          480px;
+	height:                         0px;
+	location:                       center;
+	x-offset:                       0;
+	y-offset:                       0;
+}
+
+prompt {
+	padding:                        0px 5px 0px 0px;
+	background-color:               @al;
+	text-color:                     @bg;
+}
+
+textbox-prompt-colon {
+	padding:                        0px 8px 0px 0px;
+	font:                           "JetBrainsMono Nerd Font Bold 13";
+	background-color:               @al;
+	text-color:                     @bg;
+	expand:                         false;
+	str:                            "󰤨";
+}
+
+entry {
+	background-color:               @al;
+	text-color:                     @bg;
+	placeholder-color:              #1e1e2ebb;
+	expand:                         true;
+	horizontal-align:               0;
+	placeholder:                    "Search...";
+	padding:                        1px;
+	blink:                          true;
+}
+
+inputbar {
+	children:                       [ textbox-prompt-colon, prompt, entry ];
+	background-color:               @ac;
+	text-color:                     @bg;
+	expand:                         false;
+	border:                         0px;
+	border-radius:                  6px 6px 0px 0px;
+	border-color:                   @ac;
+	margin:                         0px;
+	padding:                        12px 15px;
+}
+
+listview {
+	background-color:               @al;
+	padding:                        6px;
+	columns:                        1;
+	lines:                          8;
+	spacing:                        4px;
+	cycle:                          true;
+	dynamic:                        true;
+	layout:                         vertical;
+	fixed-height:                   false;
+	fixed-columns:                  true;
+	scrollbar:                      false;
+}
+
+mainbox {
+	background-color:               @bg;
+	border:                         0px;
+	border-radius:                  0px;
+	border-color:                   @ac;
+	children:                       [ inputbar, listview ];
+	spacing:                        0px;
+	padding:                        0px;
+}
+
+element {
+	background-color:               @al;
+	text-color:                     @fg;
+	orientation:                    horizontal;
+	border-radius:                  6px;
+	padding:                        12px 15px;
+}
+
+element-icon {
+	background-color:               transparent;
+	text-color:                     inherit;
+	size:                           0px;
+	border:                         0px;
+}
+
+element-text {
+	background-color:               transparent;
+	text-color:                     inherit;
+	expand:                         true;
+	horizontal-align:               0;
+	vertical-align:                 0.5;
+	margin:                         0px;
+}
+
+element normal.active {
+	background-color:               @al;
+	text-color:                     @active;
+}
+
+element normal.urgent {
+	background-color:               @al;
+	text-color:                     @urgent;
+}
+
+element selected {
+	background-color:               @bg-alt;
+	text-color:                     @ac;
+	border:                         0px;
+	border-radius:                  6px;
+	border-color:                   @bg;
+	font:                           "JetBrainsMono Nerd Font Bold 10";
+}
+
+element selected.active {
+	background-color:               @bg-alt;
+	text-color:                     @active;
+}
+
+element selected.urgent {
+	background-color:               @bg-alt;
+	text-color:                     @urgent;
+}
+
+error-message {
+	padding:                        12px;
+	border-radius:                  6px;
+	border:                         2px solid;
+	border-color:                   @urgent;
+	background-color:               @bg-alt;
+	text-color:                     @urgent;
+}
+separator {
+	border:                         0px;
+	background-color:               @bg;
+	text-color:                     @bg;
+	height:                         0px;
+	padding:                        0px;
+	margin:                         0px;
+}

@@ -1,0 +1,15 @@
+[Desktop Entry]
+FullScreen=false
+
+[General]
+LockSidebar=true
+ShowSidebar=false
+
+[Recent Files]
+File1[$e]=$HOME/Downloads/Prateek Ray.pdf
+File2[$e]=$HOME/Rrd (1).pdf
+Name1[$e]=Prateek Ray.pdf
+Name2[$e]=Rrd (1).pdf
+
+[UiSettings]
+ColorScheme=BreezeDark
