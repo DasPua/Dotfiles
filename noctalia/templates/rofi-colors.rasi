@@ -1,0 +1,7 @@
+* {
+    background:     rgba({{colors.surface.default.red}}, {{colors.surface.default.green}}, {{colors.surface.default.blue}}, 0.85);
+    foreground:     {{colors.on_surface.default.hex}};
+    selected:       {{colors.primary.default.hex}};
+    active:         {{colors.secondary.default.hex}};
+    urgent:         {{colors.error.default.hex}};
+}

@@ -1,0 +1,7 @@
+* {
+    background:     rgba(29, 17, 45, 0.85);
+    foreground:     #f2f2f3;
+    selected:       #a067e4;
+    active:         #d260d7;
+    urgent:         #fd4663;
+}

@@ -1,0 +1,70 @@
+{
+  "todos": [
+    {
+      "id": 1779821644262,
+      "text": "5 chapters of sdl",
+      "completed": false,
+      "createdAt": "2026-05-26T18:54:04.262Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1779645630971,
+      "text": "blender",
+      "completed": false,
+      "createdAt": "2026-05-24T18:00:30.971Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1779645454093,
+      "text": "EMC++ items 1–3, 17–25 + C++ Primer Ch13",
+      "completed": false,
+      "createdAt": "2026-05-24T17:57:34.093Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1779821651318,
+      "text": "1 implementation",
+      "completed": true,
+      "createdAt": "2026-05-26T18:54:11.318Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    },
+    {
+      "id": 1779128493983,
+      "text": "vim gym",
+      "completed": true,
+      "createdAt": "2026-05-18T18:21:33.983Z",
+      "pageId": 0,
+      "priority": "medium",
+      "details": ""
+    }
+  ],
+  "pages": [
+    {
+      "id": 0,
+      "name": "General"
+    }
+  ],
+  "current_page_id": 0,
+  "count": 5,
+  "completedCount": 2,
+  "showCompleted": true,
+  "showBackground": true,
+  "isExpanded": false,
+  "useCustomColors": false,
+  "priorityColors": {
+    "high": "#f44336",
+    "medium": "#2196f3",
+    "low": "#9e9e9e"
+  },
+  "exportPath": "~/Documents",
+  "exportFormat": "markdown",
+  "exportEmptySections": false
+}

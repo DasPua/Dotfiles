@@ -1,87 +1,31 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "type": "small",
-        "padding": {
-            "top": 1,
-            "right": 2
-        }
+        "source": "~/.config/fastfetch/gg.png",
+        "height": 20,
+        "padding": { "top": 0}
     },
-    "display": {
-        "separator": ">  ",
-        "color": {
-            "separator": "red"
-        },
-        "constants": [
-            "═══════════════════════════════════════════════════════════════════════════",
-            "║\u001b[75C║\u001b[75D"
-        ]
-    },
+    "display": { "separator": " " },
     "modules": [
-        {
-            "format": "{#1}{#keys}╔{$1}╗\u001b[76D {user-name-colored}{at-symbol-colored}{host-name-colored} 💻 ",
-            "type": "title"
-        },
-        {
-            "key": "{$2}{#31} kernel   ",
-            "type": "kernel"
-        },
-        {
-            "key": "{$2}{#32}󰅐 uptime   ",
-            "type": "uptime"
-        },
-        {
-            "key": "{$2}{#33}{icon} distro   ",
-            "type": "os"
-        },
-        {
-            "key": "{$2}{#34}󰇄 desktop  ",
-            "type": "de"
-        },
-        {
-            "key": "{$2}{#35} term     ",
-            "type": "terminal"
-        },
-        {
-            "key": "{$2}{#36} shell    ",
-            "type": "shell"
-        },
-        {
-            "key": "{$2}{#35}󰍛 cpu      ",
-            "type": "cpu",
-            "showPeCoreCount": true,
-            "temp": true
-        },
-        {
-            "key": "{$2}{#34}󰍛 gpu      ",
-            "type": "gpu"
-        },
-        {
-            "key": "{$2}{#33}󰉉 disk     ",
-            "type": "disk",
-            "folders": "/"
-        },
-        {
-            "key": "{$2}{#32} memory   ",
-            "type": "memory"
-        },
-        {
-            "key": "{$2}{#31}󰩟 network  ",
-            "type": "localip",
-            "format": "{ipv4} ({ifname})"
-        },
-        {
-            "format": "{#1}{#keys}╠{$1}╣",
-            "type": "custom"
-        },
-        {
-            "key": "{$2}{#39} colors   ",
-            "type": "colors",
-            "symbol": "circle"
-        },
-        {
-            "format": "{#1}{#keys}╚{$1}╝",
-            "type": "custom"
-        }
+        { "key": "╭───────────╮", "type": "custom" },
+        { "key": "│  user    │", "type": "title", "format": "{user-name}" },
+        { "key": "│ 󰇅 hname   │", "type": "title", "format": "{host-name}" },
+        { "key": "│ 󰅐 uptime  │", "type": "uptime" },
+        { "key": "│  distro  │", "type": "os" },
+        { "key": "│  kernel  │", "type": "kernel" },
+        { "key": "│  wm      │", "type": "wm" },
+        { "key": "│  term    │", "type": "terminal" },
+        { "key": "│  shell   │", "type": "shell" },
+        { "key": "│ 󰍛 cpu     │", "type": "cpu", "showPeCoreCount": true },
+        { "key": "│ 󰉉 disk    │", "type": "disk", "folders": "/" },
+        { "key": "│  memory  │", "type": "memory" },
+        { "key": "├───────────┤", "type": "custom" },
+        { "key": "│ PC        │", "type": "host", "format": "{5} {1} ({2})" },
+        { "key": "│ ├ 󰢮 gpu   │", "type": "gpu", "format": "{1} {2} @ {12}" },
+        { "key": "│ ├ 󰓡 swap  │", "type": "swap" },
+        { "key": "│ ├  disp  │", "type": "monitor", "format": "{1} px @ {2} Hz - {3} mm ({4} inches, {5} pp)" },
+        { "key": "│ └  dtime │", "type": "command", "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days" },
+        { "key": "│  colors  │", "type": "colors", "symbol": "circle" },
+        { "key": "╰───────────╯", "type": "custom" }
     ]
 }
