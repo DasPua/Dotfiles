@@ -1,0 +1,31 @@
+[metadata]
+name = "menu"
+description = "Launch Television channels"
+
+[source]
+command = """
+cat <<EOF
+files
+dirs
+zoxide
+sesh
+tmux-sessions
+tmux-windows
+ssh-hosts
+git-repos
+docker
+kubernetes
+recent-files
+EOF
+"""
+
+[ui.preview_panel]
+hidden = true
+
+[keybindings]
+enter = "actions:launch"
+
+[actions.launch]
+description = "Open channel"
+command = "tv '{}'"
+mode = "fork"

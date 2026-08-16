@@ -1,0 +1,8 @@
+selected_tab: info_page
+selected_gpu: 10DE:25A0-1043:1CCC-0000:01:00.0
+stats_poll_interval_ms: 500
+gpus: {}
+theme: automatic
+window_size:
+  width: 962
+  height: 730

@@ -8,121 +8,126 @@ configuration {
     click-to-exit:       true;
     cycle:               true;
     normalize-match:     true;
+    kb-row-up:           "Up,Control+k";
+    kb-row-down:         "Down,Control+j";
+    kb-accept-entry:     "Return,KP_Enter,Control+m";
+    kb-remove-to-eol:    "";
 }
-@import "colors.rasi"
+
+@import "noctalia.rasi"
 
 * {
-    background-color:    transparent;
-    text-color:          @foreground;
-    border:              0px;
-    outline:             0px;
-    separatorcolor:      transparent;
+    background-color: transparent;
+    text-color: @fg;
+    border: 0px;
+    outline: 0px;
+    separatorcolor: transparent;
 }
 
 window {
-    location:            center;
-    anchor:              center;
-    width:               400px;
-    border:              1px solid;
-    border-color:        @selected;
-    border-radius:       8px;
-    background-color:    @background;
+    location: center;
+    anchor: center;
+    width: 400px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 8px;
+    background-color: @bg;
 }
 
 mainbox {
-    spacing:             0px;
-    padding:             6px;
-    background-color:    transparent;
+    spacing: 0px;
+    padding: 6px;
+    background-color: transparent;
 }
 
 inputbar {
-    padding:             6px 8px;
-    background-color:    transparent;
-    border:              0px;
-    children:            [ "entry" ];
+    padding: 6px 8px;
+    background-color: transparent;
+    border: 0px;
+    children: [ "entry" ];
 }
 
 entry {
-    background-color:    transparent;
-    text-color:          @foreground;
-    placeholder:         "Search";
-    placeholder-color:   @foreground;
-    border:              0px;
-    outline:             0px;
-    cursor:              text;
-    blink:               false;
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "Search";
+    placeholder-color: @fg;
+    border: 0px;
+    outline: 0px;
+    cursor: text;
+    blink: false;
 }
 
 listview {
-    columns:             1;
-    lines:               12;
-    scrollbar:           false;
-    spacing:             1px;
-    padding:             4px 0px;
-    background-color:    transparent;
+    columns: 1;
+    lines: 12;
+    scrollbar: false;
+    spacing: 1px;
+    padding: 4px 0px;
+    background-color: transparent;
 }
 
 element {
-    padding:             5px 8px;
-    spacing:             8px;
-    border-radius:       5px;
-    background-color:    transparent;
-    text-color:          @foreground;
-    cursor:              pointer;
+    padding: 5px 8px;
+    spacing: 8px;
+    border-radius: 5px;
+    background-color: transparent;
+    text-color: @fg;
+    cursor: pointer;
 }
 
 element normal.normal {
-    background-color:    transparent;
-    text-color:          @foreground;
+    background-color: transparent;
+    text-color: @fg;
 }
 
 element normal.active {
-    background-color:    transparent;
-    text-color:          @foreground;
+    background-color: transparent;
+    text-color: @fg;
 }
 
 element normal.urgent {
-    background-color:    transparent;
-    text-color:          @urgent;
+    background-color: transparent;
+    text-color: @accent;
 }
 
 element alternate.normal {
-    background-color:    transparent;
-    text-color:          @foreground;
+    background-color: transparent;
+    text-color: @fg;
 }
 
 element alternate.active {
-    background-color:    transparent;
-    text-color:          @foreground;
+    background-color: transparent;
+    text-color: @fg;
 }
 
 element alternate.urgent {
-    background-color:    transparent;
-    text-color:          @urgent;
+    background-color: transparent;
+    text-color: @accent;
 }
 
 element selected.normal {
-    background-color:    @selected;
-    text-color:          @foreground;
+    background-color: @accent;
+    text-color: @accent-fg;
 }
 
 element selected.active {
-    background-color:    @selected;
-    text-color:          @foreground;
+    background-color: @accent;
+    text-color: @accent-fg;
 }
 
 element selected.urgent {
-    background-color:    @urgent;
-    text-color:          @foreground;
+    background-color: @accent;
+    text-color: @accent-fg;
 }
 
 element-icon {
-    size:                0.9em;
-    background-color:    transparent;
+    size: 0.9em;
+    background-color: transparent;
 }
 
 element-text {
-    background-color:    transparent;
-    text-color:          inherit;
-    vertical-align:      0.5;
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
 }

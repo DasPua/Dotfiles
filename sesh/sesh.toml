@@ -1,0 +1,50 @@
+#:schema https://raw.githubusercontent.com/joshmedeski/sesh/master/schema.json
+
+blacklist = ["floating", "scratch"]
+
+[[session]]
+name = "🔌 Plugins"
+path = "~/.config/tmux/plugins"
+startup_command = "eza --icons --long --group-directories-first"
+preview_command = "eza --icons --long --group-directories-first --color=always ~/.config/tmux/plugins"
+
+[[session]]
+name = "Neovim"
+path = "~/.config/nvim/"
+startup_command = "nvim"
+preview_command = "eza -T --color=always ~/.config/nvim/"
+
+[[session]]
+name = "Tmux"
+path = "~/.config/tmux/"
+startup_command = "nvim"
+preview_command = "eza -T --color=always ~/.config/tmux/"
+
+[[session]]
+name = "Sesh"
+path = "~/.config/sesh/"
+startup_command = "nvim ~/.config/sesh/"
+preview_command = "eza -T --color=always ~/.config/sesh/"
+
+[actions.connect]
+description = "Connect to or create a session"
+command = "sesh connect '{strip_ansi}'"
+mode = "execute"
+
+# 1. An SSH Server
+#[session]]
+#ame = "ProductionServer"
+#ath = "~"
+#tartup_command = "ssh mayows@your-server-ip"
+#
+# 2. A Local Project that auto-launches Neovim
+#[session]]
+#ame = "MyGoProject"
+#ath = "~/projects/go-backend"
+#tartup_command = "nvim ."
+#
+# 3. A multi-window setup script
+#[session]]
+#ame = "SystemDesign"
+#ath = "~/projects/system-design"
+#tartup_script = "~/.config/tmux/scripts/setup_design_env.sh"

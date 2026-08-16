@@ -1,103 +1,103 @@
 configuration {
-    show-icons:          false;
-    font:                "JetBrainsMono Nerd Font 12";
+    show-icons: false;
+    font: "JetBrainsMono Nerd Font 12";
 }
 
-@import "colors.rasi"
+@import "noctalia.rasi"
 
 * {
-    background-color:    transparent;
-    text-color:          @foreground;
-    border:              0px;
-    outline:             0px;
-    separatorcolor:             transparent;
+    background-color: transparent;
+    text-color: @fg;
+    border: 0px;
+    outline: 0px;
+    separatorcolor: transparent;
 }
 
 window {
-    location:            center;
-    anchor:              center;
-    width:               500px;
-    border:              1px solid;
-    border-color:        @selected;
-    border-radius:       8px;
-    background-color:    @background;
-    padding:             12px;
+    location: center;
+    anchor: center;
+    width: 500px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 8px;
+    background-color: @bg;
+    padding: 12px;
 }
 
 mainbox {
-    spacing:             8px;
-    padding:             0px;
-    background-color:    transparent;
-    children:            [ "inputbar", "listview" ];
+    spacing: 8px;
+    padding: 0px;
+    background-color: transparent;
+    children: [ "inputbar", "listview" ];
 }
 
 inputbar {
-    padding:             6px 8px;
-    background-color:    transparent;
-    border:              0px;
-    children:            [ "entry" ];
+    padding: 6px 8px;
+    background-color: transparent;
+    border: 0px;
+    children: [ "entry" ];
 }
 
 entry {
-    background-color:    transparent;
-    text-color:          @foreground;
-    placeholder:         "Search emoji";
-    placeholder-color:   @foreground;
-    border:              0px;
-    outline:             0px;
-    cursor:              text;
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "Search emoji";
+    placeholder-color: @fg;
+    border: 0px;
+    outline: 0px;
+    cursor: text;
 }
 
 listview {
-    columns:             4;
-    lines:               6;
-    scrollbar:           false;
-    spacing:             2px;
-    padding:             4px 0px;
-    background-color:    transparent;
+    columns: 4;
+    lines: 6;
+    scrollbar: false;
+    spacing: 2px;
+    padding: 4px 0px;
+    background-color: transparent;
 }
 
 element {
-    padding:             6px 4px;
-    border-radius:       6px;
-    background-color:    transparent;
-    text-color:          @foreground;
-    cursor:              pointer;
+    padding: 6px 4px;
+    border-radius: 6px;
+    background-color: transparent;
+    text-color: @fg;
+    cursor: pointer;
 }
 
 element normal.normal {
-    background-color:    transparent;
-    text-color:          @foreground;
+    background-color: transparent;
+    text-color: @fg;
 }
 
 element alternate.normal {
-    background-color:    transparent;
-    text-color:          @foreground;
+    background-color: transparent;
+    text-color: @fg;
 }
 
 element selected.normal {
-    background-color:    @selected;
-    text-color:          @background;
+    background-color: @accent;
+    text-color: @accent-fg;
 }
 
 element normal.urgent {
-    background-color:    transparent;
-    text-color:          @urgent;
+    background-color: transparent;
+    text-color: @accent;
 }
 
 element selected.urgent {
-    background-color:    @urgent;
-    text-color:          @foreground;
+    background-color: @accent;
+    text-color: @accent-fg;
 }
 
 element-icon {
-    size:                0px;
+    size: 0px;
 }
 
 element-text {
-    background-color:    transparent;
-    text-color:          inherit;
-    font:                "JetBrainsMono Nerd Font 16";
-    horizontal-align:    0.5;
-    vertical-align:      0.5;
+    background-color: transparent;
+    text-color: inherit;
+    font: "JetBrainsMono Nerd Font 12";
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
 }

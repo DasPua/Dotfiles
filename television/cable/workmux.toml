@@ -1,0 +1,73 @@
+[metadata]
+name = "workmux"
+description = "Manage Git worktrees with workmux"
+requirements = ["workmux"]
+
+[source]
+command = "printf '%s\\n' '󰐕  New worktree' '󰆍  Open worktree' '󰊢  Merge worktree' '󰅖  Remove worktree' '󰘽  Rebase worktree' '󰆓  Sync files' '󰑓  Resurrect worktrees'"
+
+[preview]
+command = """
+case "{}" in
+  "󰐕  New worktree")
+    printf '%s\\n' 'Create a new Git worktree and tmux session.'
+    ;;
+  "󰆍  Open worktree")
+    workmux list
+    ;;
+  "󰊢  Merge worktree")
+    workmux list
+    ;;
+  "󰅖  Remove worktree")
+    workmux list
+    ;;
+  "󰘽  Rebase worktree")
+    workmux list
+    ;;
+  "󰆓  Sync files")
+    printf '%s\\n' 'Sync configured file operations to existing worktrees.'
+    ;;
+  "󰑓  Resurrect worktrees")
+    printf '%s\\n' 'Recreate worktrees from the current project state.'
+    ;;
+esac
+"""
+
+[ui]
+layout = "portrait"
+
+[ui.preview_panel]
+size = 50
+
+[keybindings]
+enter = "actions:select"
+
+[actions.select]
+description = "Run selected workmux action"
+command = """
+case "{}" in
+  "󰐕  New worktree")
+    workmux add
+    ;;
+  "󰆍  Open worktree")
+    workmux list
+    ;;
+  "󰊢  Merge worktree")
+    workmux list
+    ;;
+  "󰅖  Remove worktree")
+    workmux list
+    ;;
+  "󰘽  Rebase worktree")
+    workmux list
+    ;;
+  "󰆓  Sync files")
+    workmux sync-files --all
+    ;;
+  "󰑓  Resurrect worktrees")
+    workmux resurrect
+    ;;
+esac
+"""
+shell = "bash"
+mode = "execute"

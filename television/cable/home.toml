@@ -1,0 +1,24 @@
+[metadata]
+name = "home"
+
+[source]
+command = """
+printf 'Sessions\nWindows\nSSH\nProjects\n'
+"""
+
+display = "{}"
+output = "{}"
+
+[actions.open]
+description = "Open channel"
+
+command = """
+case '{}' in
+    Sessions) tv tmux-sessions ;;
+    Windows)  tv tmux-windows ;;
+    SSH)      tv ssh ;;
+    Projects) tv sesh ;;
+esac
+"""
+
+mode = "execute"

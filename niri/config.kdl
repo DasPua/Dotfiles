@@ -269,7 +269,7 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "qs" "-c" "noctalia-shell"
+spawn-at-startup "noctalia"
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -376,9 +376,9 @@ window-rule {
 // adding transparency to dolphin
 window-rule {
     match app-id="org.kde.dolphin"
-    opacity 0.90
+    opacity 1.0
     popups {
-        opacity 0.90
+        opacity 1.0
     }
 }
 //window-rule {
@@ -418,21 +418,33 @@ binds {
     Mod+Q { spawn "kitty"; }
     Mod+B { spawn "brave"; }
     Mod+E { spawn "dolphin"; }
+    Mod+Space { spawn-sh "rofi -show drun"; }
 
     // Noctalia launcher & shell
-    Mod+Space { spawn-sh "rofi -show drun"; }
-    Mod+Shift+M { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
-    Mod+Alt+L { spawn-sh "qs -c noctalia-shell ipc call lockScreen lock"; }
+   Mod+Shift+M {
+    spawn "noctalia" "msg" "session-menu-toggle";
+}
 
+Mod+Alt+L {
+    spawn "noctalia" "msg" "session" "lock";
+}
     // Screenshot
     Print { spawn-sh "~/.config/Scripts/niri-screenshot.sh"; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
     // Volume (via noctalia)
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "volume" "increase"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "volume" "decrease"; }
-    XF86AudioMute        allow-when-locked=true { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "volume" "muteOutput"; }
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn "noctalia" "msg" "volume-up";
+    }
+
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn "noctalia" "msg" "volume-down";
+    }
+
+    XF86AudioMute allow-when-locked=true {
+        spawn "noctalia" "msg" "volume-mute";
+    }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Media
@@ -441,9 +453,14 @@ binds {
     XF86AudioPrev allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    // Brightness (via noctalia)
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "brightness" "increase"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "brightness" "decrease"; }
+        // Brightness (via noctalia)
+    XF86MonBrightnessUp allow-when-locked=true {
+        spawn "noctalia" "msg" "brightness-up";
+    }
+
+    XF86MonBrightnessDown allow-when-locked=true {
+        spawn "noctalia" "msg" "brightness-down";
+    }
 
     // Overview
     Mod+O repeat=false { toggle-overview; }
@@ -581,13 +598,21 @@ binds {
     Menu {spawn-sh "rofimoji --selector-args=\"-config ~/.config/rofi/emoji.rasi\""; }
 
     // Clipboard
-    Mod+Alt+V {spawn-sh "~/.config/Scripts/clipboard.sh"; }
+Mod+Alt+V {
+    spawn "noctalia" "msg" "panel-toggle" "clipboard";
+}
 }
 // Set the overview wallpaper on the backdrop.
 layer-rule {
-  match namespace="^noctalia-overview*"
+  match namespace="^noctalia-backdrop"
   place-within-backdrop true
 }
+layer-rule {
+    match namespace="^noctalia-bar-.*$"
 
+    background-effect {
+        blur false
+    }
+}
 include "./noctalia.kdl"
 
